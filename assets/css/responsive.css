@@ -1,0 +1,53 @@
+/* ==================== RESPONSIVE ==================== */
+@media(max-height:800px){
+.hero{padding-top:clamp(5rem,10vh,7rem);padding-bottom:clamp(2rem,4vh,3rem)}
+.hero-title{font-size:clamp(2.4rem,5.5vw,4.5rem)}
+.hero-tag{margin-bottom:0.75rem}
+.hero-description{margin-top:0.75rem}
+.hero-actions{margin-top:1.25rem}
+.hero-stats{margin-top:1.25rem;padding-top:1rem;gap:2.5rem}
+.hero-stat-number{font-size:clamp(1.5rem,2.5vw,2rem)}
+}
+@media(max-width:1024px){
+.services-grid{grid-template-columns:repeat(2,1fr)}
+.projects-grid{grid-template-columns:1fr;grid-template-rows:auto}
+.project-card:nth-child(1){grid-row:auto}
+.project-card-image{min-height:320px}
+.process-steps{grid-template-columns:repeat(2,1fr);gap:3rem}
+.process-steps::before{display:none}
+.testimonials-grid{grid-template-columns:1fr 1fr}
+.blog-grid{grid-template-columns:repeat(2,1fr)}
+.footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:768px){
+.nav-links{display:none}
+.nav-toggle{display:flex}
+.hero{padding-top:5.5rem;padding-bottom:2.5rem}
+.hero-title{font-size:clamp(2rem,8vw,3rem)}
+.hero-description{font-size:0.9rem;margin-top:0.75rem}
+.hero-actions{margin-top:1.25rem}
+.hero-stats{gap:2rem;flex-wrap:wrap;margin-top:1.5rem;padding-top:1rem}
+.hero-stat-number{font-size:1.5rem}
+.hero-stat-label{font-size:0.65rem}
+.philosophy-grid{grid-template-columns:1fr;gap:2.5rem}
+.philosophy-image{aspect-ratio:16/10}
+.services-grid{grid-template-columns:1fr}
+.services-header{flex-direction:column;align-items:flex-start}
+.testimonials-grid{grid-template-columns:1fr}
+.process-steps{grid-template-columns:1fr;gap:2.5rem}
+.blog-grid{grid-template-columns:1fr}
+.blog-header{flex-direction:column;align-items:flex-start}
+.footer-grid{grid-template-columns:1fr;gap:2.5rem}
+.awards-grid{gap:2rem}
+}
+@media(max-width:480px){
+.hero{padding-top:5rem;padding-bottom:2rem}
+.hero-tag{font-size:0.6rem;padding:0.35rem 0.75rem;margin-bottom:0.5rem}
+.hero-title{font-size:clamp(1.8rem,7vw,2.4rem)}
+.hero-description{font-size:0.85rem;line-height:1.55}
+.hero-actions{flex-direction:column;margin-top:1rem}
+.hero-actions .btn,.hero-actions .btn-hero-webgl{width:100%;justify-content:center}
+.hero-stats{gap:1.5rem}
+.btn-hero-webgl{width:100%;justify-content:center}
+.cta-actions{flex-direction:column;align-items:center}
+}

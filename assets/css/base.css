@@ -1,0 +1,68 @@
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+/* Dark Mode (Default) */
+--color-bg:#0F0F0E;
+--color-bg-elevated:#1A1917;
+--color-bg-card:#22211E;
+--color-surface:#2C2B27;
+--color-copper:#C17F59;
+--color-copper-light:#D4A07A;
+--color-copper-bright:#E8B894;
+--color-terracotta:#C4704E;
+--color-gold:#C9A96E;
+--color-gold-light:#DFC08A;
+--color-sage:#8A9A7B;
+--color-sage-light:#A7B89A;
+--color-sage-dark:#6B7A5E;
+--color-cream:#F5F0EB;
+--color-cream-muted:#D9D2CA;
+--color-text:#F5F0EB;
+--color-text-muted:#9C9789;
+--color-text-subtle:#6B675E;
+--nav-bg:rgba(15,15,14,0.85);
+--overlay-bg:rgba(15,15,14,0.97);
+--noise-opacity:0.025;
+--font-display:'Playfair Display',Georgia,serif;
+--font-body:'Inter',system-ui,-apple-system,sans-serif;
+--ease-out-expo:cubic-bezier(0.16,1,0.3,1);
+--ease-out-quart:cubic-bezier(0.25,1,0.5,1);
+}
+/* Light Mode Override */
+[data-theme="light"] {
+--color-bg:#F8F6F3;
+--color-bg-elevated:#EFECE6;
+--color-bg-card:#FFFFFF;
+--color-surface:#E5E0D8;
+--color-cream:#1A1816; /* Inverted for text */
+--color-cream-muted:#3D3B37;
+--color-text:#2D2B28;
+--color-text-muted:#6B675E;
+--color-text-subtle:#8F8B82;
+--nav-bg:rgba(248,246,243,0.85);
+--overlay-bg:rgba(248,246,243,0.97);
+--noise-opacity:0.015;
+}
+html{scroll-behavior:smooth;font-size:16px;overflow-x:hidden}
+body{font-family:var(--font-body);background:var(--color-bg);color:var(--color-text);overflow-x:hidden;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;transition:background-color 0.4s, color 0.4s;}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+/* ==================== UTILITY ==================== */
+.container{max-width:1320px;margin:0 auto;padding:0 clamp(1.5rem,4vw,3rem)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+/* ==================== SCROLLBAR ==================== */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--color-bg)}
+::-webkit-scrollbar-thumb{background:var(--color-surface);border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:var(--color-copper)}
+/* ==================== SELECTION ==================== */
+::selection{background:var(--color-copper);color:#F5F0EB}
+/* ==================== CURSOR GLOW ==================== */
+.cursor-glow{
+position:fixed;width:600px;height:600px;border-radius:50%;
+pointer-events:none;z-index:0;
+background:radial-gradient(circle,rgba(193,127,89,0.06) 0%,transparent 70%);
+transform:translate(-50%,-50%);
+transition:opacity 0.3s;
+will-change:left,top;
+}

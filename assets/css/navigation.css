@@ -1,0 +1,113 @@
+/* ==================== NAVIGATION ==================== */
+.nav{
+position:fixed;top:0;left:0;right:0;z-index:100;
+padding:1.25rem 0;
+transition:background 0.4s,backdrop-filter 0.4s,padding 0.4s;
+}
+.nav.scrolled{
+background:var(--nav-bg);
+backdrop-filter:blur(20px) saturate(1.2);
+-webkit-backdrop-filter:blur(20px) saturate(1.2);
+padding:0.75rem 0;
+border-bottom:1px solid rgba(193,127,89,0.1);
+}
+.nav-inner{
+display:flex;align-items:center;justify-content:space-between;
+}
+.nav-logo{
+font-family:var(--font-display);font-size:1.5rem;font-weight:600;
+letter-spacing:0.12em;
+background:linear-gradient(135deg,var(--color-cream) 0%,var(--color-copper-light) 100%);
+-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+background-clip:text;
+transition:all 0.4s;
+}
+.nav-links{display:flex;gap:2.5rem;align-items:center}
+.nav-link{
+font-size:0.8rem;letter-spacing:0.1em;text-transform:uppercase;
+color:var(--color-text-muted);
+position:relative;
+transition:color 0.3s;
+}
+.nav-link::after{
+content:'';position:absolute;bottom:-4px;left:0;
+width:0;height:1px;
+background:linear-gradient(90deg,var(--color-copper),transparent);
+transition:width 0.4s var(--ease-out-expo);
+}
+.nav-link:hover{color:var(--color-cream)}
+.nav-link:hover::after{width:100%}
+.nav-cta{
+padding:0.65rem 1.6rem;
+font-size:0.75rem;letter-spacing:0.12em;text-transform:uppercase;font-weight:500;
+border-radius:100px;
+color:#F5F0EB;
+position:relative;overflow:hidden;
+z-index:1;
+transition:color 0.6s var(--ease-out-expo),box-shadow 0.6s,letter-spacing 0.6s var(--ease-out-expo),transform 0.6s var(--ease-out-expo);
+}
+/* Rotating gradient border */
+.nav-cta::before{
+content:'';position:absolute;
+top:50%;left:50%;
+width:300%;aspect-ratio:1;
+transform-origin:center;
+background:conic-gradient(
+rgba(212,160,122,0.7),
+rgba(193,127,89,0.25) 25%,
+rgba(201,169,110,0.6) 50%,
+rgba(193,127,89,0.25) 75%,
+rgba(212,160,122,0.7)
+);
+animation:navBorderSpin 4s linear infinite;
+z-index:-2;
+}
+@keyframes navBorderSpin{
+from{transform:translate(-50%,-50%) rotate(0deg)}
+to{transform:translate(-50%,-50%) rotate(360deg)}
+}
+/* Inner fill masks center — only border edge visible */
+.nav-cta::after{
+content:'';position:absolute;
+inset:1.5px;border-radius:100px;
+background:#1A1917; /* Always dark for contrast */
+z-index:-1;
+transition:background 0.6s;
+}
+/* Hover */
+.nav-cta:hover{
+color:#fff;
+box-shadow:0 0 25px rgba(193,127,89,0.2),0 0 60px rgba(193,127,89,0.08);
+letter-spacing:0.17em;
+transform:translateY(-1px);
+}
+.nav-cta:hover::before{animation-duration:2s}
+.nav-cta:hover::after{background:rgba(25,23,20,0.88)}
+/* Travelling shimmer light */
+.nav-cta-shimmer{
+position:absolute;top:-50%;left:-50%;width:30%;height:200%;
+background:radial-gradient(ellipse at center,rgba(232,184,148,0.3),transparent 70%);
+animation:navShimmer 3.5s ease-in-out infinite;
+pointer-events:none;z-index:0;
+}
+@keyframes navShimmer{
+0%{left:-50%;opacity:0}
+15%{opacity:1}
+50%{left:120%;opacity:1}
+65%{opacity:0}
+100%{left:120%;opacity:0}
+}
+.nav-cta:hover .nav-cta-shimmer{animation-duration:1.8s}
+.nav-cta span{position:relative;z-index:1}
+/* Mobile nav */
+.nav-toggle{display:none;flex-direction:column;gap:5px;padding:0.5rem}
+.nav-toggle span{width:22px;height:1.5px;background:var(--color-cream);transition:all 0.3s}
+.nav-mobile-overlay{
+display:none;position:fixed;inset:0;z-index:99;
+background:var(--overlay-bg);
+backdrop-filter:blur(30px);
+flex-direction:column;align-items:center;justify-content:center;gap:2rem;
+opacity:0;transition:opacity 0.4s;
+}
+.nav-mobile-overlay.active{display:flex;opacity:1}
+.nav-mobile-overlay .nav-links{font-size:1.2rem;letter-spacing:0.15em}

@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html data-theme="dark" lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dr. Vítor Henrique Lacerda — Advocacia de Excelência</title>
+  <meta name="description"
+    content="Onde a lei encontra a excelência. Advogado especialista em direito empresarial, civil e tributário.">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap"
+    rel="stylesheet">
+
+  <!-- CSS Base and Design System components -->
+  <link rel="stylesheet" href="assets/css/base.css" />
+  <link rel="stylesheet" href="assets/css/navigation.css" />
+  <link rel="stylesheet" href="assets/css/hero.css" />
+  <link rel="stylesheet" href="assets/css/buttons.css" />
+  <link rel="stylesheet" href="assets/css/sections.css" />
+  <link rel="stylesheet" href="assets/css/components.css" />
+  <link rel="stylesheet" href="assets/css/animations.css" />
+  <link rel="stylesheet" href="assets/css/responsive.css" />
+  <link rel="stylesheet" href="assets/css/tailwind.css" />
+  <link rel="stylesheet" href="assets/css/system.css" />
+
+  <!-- Iconify core library -->
+  <script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
+  <script src="https://code.iconify.design/iconify-icon/1.0.8/iconify-icon.min.js"></script>
+
+  <style>
+    /* Custom tweaks for the Law Firm context */
+    :root {
+      --color-primary: #8a6c4c;
+      --color-primary-light: #a38565;
+    }
+
+    html[data-theme="dark"] .hero-bg-overlay {
+      background: linear-gradient(to right, rgba(15, 15, 18, 0.9) 0%, rgba(15, 15, 18, 0.6) 50%, rgba(15, 15, 18, 0.2) 100%);
+    }
+
+    .hero-bg-image {
+      background-position: 70% center !important;
+    }
+
+    .law-icon {
+      font-size: 1.2rem;
+      margin-right: 0.5rem;
+    }
+
+    .hero-title em {
+      color: var(--color-copper);
+      font-style: normal;
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      text-transform: none;
+      letter-spacing: normal;
+      font-size: 1.5rem;
+      font-weight: 600;
+    }
+
+    @media (max-width: 768px) {
+      .hero-bg-overlay {
+        background: linear-gradient(to top, rgba(15, 15, 18, 1) 0%, rgba(15, 15, 18, 0.7) 40%, rgba(15, 15, 18, 0.2) 100%);
+      }
+
+      .hero-actions {
+        flex-direction: column;
+        width: 100%;
+      }
+
+      .hero-actions>a {
+        width: 100%;
+        justify-content: center;
+        text-align: center;
+      }
+    }
+
+    @media (min-width: 768px) {
+      #atuacao .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 1023px) {
+      .philosophy-grid {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 2rem !important;
+      }
+
+      .philosophy-text {
+        order: 1 !important;
+      }
+
+      .philosophy-image {
+        order: 2 !important;
+        min-height: unset !important;
+        height: auto !important;
+        max-height: unset !important;
+      }
+
+      .philosophy-image img {
+        height: auto !important;
+        object-fit: contain !important;
+        min-height: unset !important;
+        max-height: unset !important;
+        border-radius: 12px;
+      }
+    }
+
+    /* Contact Form Styles */
+    .contact-form-box {
+      background: #ffffff;
+      border: 1px solid rgba(193, 127, 89, 0.2);
+      border-radius: 12px;
+      padding: 2.5rem;
+    }
+
+    .contact-input {
+      width: 100%;
+      background: rgba(193, 127, 89, 0.04);
+      border: 1px solid rgba(193, 127, 89, 0.2);
+      border-radius: 6px;
+      padding: 0.8rem 1rem;
+      color: var(--color-text);
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.3s;
+    }
+
+    .contact-input:focus {
+      border-color: var(--color-copper) !important;
+    }
+
+    html[data-theme="dark"] .contact-form-box {
+      background: rgba(15, 15, 18, 0.4);
+      border: 1px solid rgba(193, 127, 89, 0.15);
+    }
+
+    html[data-theme="dark"] .contact-input {
+      background: rgba(193, 127, 89, 0.04);
+      color: var(--color-cream);
+    }
+
+    /* Responsive Menu Breakpoint at 1024px */
+    @media (max-width: 1024px) {
+      .nav-links {
+        display: none !important;
+      }
+      .nav-toggle {
+        display: flex !important;
+      }
+      #headerCtaBtn {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="">
+
+  <!-- Cursor Glow -->
+  <div class="cursor-glow" id="cursorGlow"></div>
+
+  <!-- Navigation -->
+  <nav class="nav" id="nav">
+    <div class="container nav-inner">
+      <a class="nav-logo" href="#">Vítor Lacerda</a>
+      <div class="nav-links">
+        <a class="nav-link" href="#sobre">Sobre o Advogado</a>
+        <a class="nav-link" href="#atuacao">Áreas de Atuação</a>
+        <a class="nav-link" href="#contato">Contato</a>
+      </div>
+      <div class="flex items-center gap-3">
+        <a class="nav-cta" id="headerCtaBtn" href="#contato"><i class="nav-cta-shimmer"></i><span>Agende sua
+            consulta</span></a>
+        <button aria-label="Toggle Theme"
+          class="w-[38px] h-[38px] flex items-center justify-center rounded-full border border-[rgba(193,127,89,0.3)] text-[var(--color-copper-light)] hover:border-[var(--color-copper)] hover:bg-[rgba(193,127,89,0.08)] transition-all cursor-pointer z-10"
+          id="themeToggle">
+          <iconify-icon class="text-lg" icon="solar:sun-linear" id="iconSun"></iconify-icon>
+          <iconify-icon class="text-lg hidden" icon="solar:moon-linear" id="iconMoon"></iconify-icon>
+        </button>
+        <button aria-label="Toggle menu" class="nav-toggle" id="navToggle">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Overlay -->
+  <div class="nav-mobile-overlay" id="navMobile">
+    <a class="nav-link" href="#sobre">Sobre o Advogado</a>
+    <a class="nav-link" href="#atuacao">Áreas de Atuação</a>
+    <a class="nav-link" href="#contato">Contato</a>
+    <a class="nav-cta" href="#contato" style="margin-top:1rem"><span>Agende sua consulta</span></a>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="hero" id="hero">
+    <div class="hero-bg">
+      <!-- Image loaded dynamically -->
+      <div aria-label="Dr. Vítor Henrique Lacerda" class="hero-bg-image"
+        style="background-image: url('img/advogado-henrique-hero.png');" role="img"></div>
+      <div class="hero-bg-overlay"></div>
+    </div>
+
+    <div class="container hero-content">
+      <div class="hero-tag reveal-slide-right visible">
+        <iconify-icon icon="solar:library-bold" class="law-icon"></iconify-icon>
+        OAB/SP 312.847 · São Paulo · Atendimento presencial e online
+      </div>
+
+      <h1 class="hero-title reveal-slide-right reveal-delay-1 visible">Onde a lei encontra a<br /><em>excelência.</em>
+      </h1>
+
+      <p class="hero-description reveal-slide-right reveal-delay-2 visible">
+        Com mais de 18 anos de atuação em direito empresarial, civil e tributário, o Dr. Vítor Henrique Lacerda
+        construiu uma trajetória marcada pela precisão técnica, pela ética inabalável e por resultados que protegem o
+        que mais importa para você: seu patrimônio, sua empresa e sua paz de espírito.
+      </p>
+
+      <div class="hero-actions reveal-slide-right reveal-delay-3 visible">
+        <!-- CTA Button -->
+        <a class="btn-hero-webgl" href="#contato" id="heroBtn">
+          <canvas height="51" id="heroBtnCanvas" width="280"></canvas>
+          <span class="btn-hero-webgl-text">
+            Agende sua consulta
+            <iconify-icon icon="solar:arrow-right-linear" style="font-size: 1.2rem;"></iconify-icon>
+          </span>
+        </a>
+
+        <!-- Secondary Button -->
+        <a class="btn btn-outline" href="#atuacao"
+          style="padding: 1.1rem 2rem; font-size: 1.05rem; display: inline-flex; justify-content: center;">
+          <span>Conheça as áreas de atuação</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Resultados / Diferenciais -->
+  <section class="section" id="resultados" style="background: rgba(193,127,89,0.03);">
+    <div class="container">
+      <div class="services-header reveal visible">
+        <div class="">
+          <div class="section-label">Diferenciais</div>
+          <h2 class="section-title">Resultados que <em>falam por si.</em></h2>
+        </div>
+        <p class="" style="max-width: 600px;">Cada caso é tratado com dedicação singular. Não trabalhamos com volume —
+          trabalhamos com comprometimento.</p>
+      </div>
+
+      <div
+        style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; margin-top: 3rem; border-top: 1px solid rgba(193,127,89,0.1); padding-top: 3rem;">
+        <div class="reveal-child visible" style="text-align: left;">
+          <div class="count-up-container"
+            style="font-size: 3.5rem; color: var(--color-copper); font-family: 'Playfair Display', serif; line-height: 1; margin-bottom: 0.5rem;">
+            <span class="count-up" data-target="18">0</span>+</div>
+          <div
+            style="font-size: 1rem; color: var(--color-text); font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em;">
+            Anos de experiência</div>
+        </div>
+        <div class="reveal-child visible" style="text-align: left;">
+          <div class="count-up-container"
+            style="font-size: 3.5rem; color: var(--color-copper); font-family: 'Playfair Display', serif; line-height: 1; margin-bottom: 0.5rem;">
+            +<span class="count-up" data-target="1200">0</span></div>
+          <div
+            style="font-size: 1rem; color: var(--color-text); font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em;">
+            Casos concluídos</div>
+        </div>
+        <div class="reveal-child visible" style="text-align: left;">
+          <div class="count-up-container"
+            style="font-size: 3.5rem; color: var(--color-copper); font-family: 'Playfair Display', serif; line-height: 1; margin-bottom: 0.5rem;">
+            <span class="count-up" data-target="94">0</span>%</div>
+          <div
+            style="font-size: 1rem; color: var(--color-text); font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em;">
+            Taxa de êxito</div>
+        </div>
+        <div class="reveal-child visible" style="text-align: left;">
+          <div class="count-up-container"
+            style="font-size: 3.5rem; color: var(--color-copper); font-family: 'Playfair Display', serif; line-height: 1; margin-bottom: 0.5rem;">
+            <span class="count-up" data-target="3">0</span></div>
+          <div
+            style="font-size: 1rem; color: var(--color-text); font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em;">
+            Escritórios associados</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sobre o Advogado -->
+  <section class="philosophy section" id="sobre">
+    <div class="container">
+      <div class="philosophy-grid">
+        <div class="philosophy-image reveal-clip-left visible">
+          <img alt="Dr. Vítor Henrique Lacerda" class="bg-center object-cover" loading="lazy"
+            src="img/advogado-henrique-sobre.png"
+            style="border-radius: 12px; height: 100%; min-height: 400px; width: 100%;" />
+        </div>
+
+        <div class="philosophy-text">
+          <div class="section-label reveal-slide-right">Sobre o Advogado</div>
+          <h2 class="section-title reveal-slide-right reveal-delay-1"
+            style="font-size: clamp(2rem, 4vw, 3rem); line-height: 1.2;">Uma história construída com <em>propósito.</em>
+          </h2>
+
+          <p class="philosophy-quote reveal-slide-right reveal-delay-2"
+            style="font-size: 1.25rem; font-style: italic; color: var(--color-copper); border-left: 2px solid var(--color-copper); padding-left: 1.5rem; margin-top: 1.5rem;">
+            "Advocacia não é apenas conhecer a lei. É saber usá-la a favor de quem você representa."</p>
+
+          <div class="reveal-slide-right reveal-delay-3"
+            style="margin-top: 1.5rem; color: var(--color-text); line-height: 1.7; font-size: 1.05rem; display: flex; flex-direction: column; gap: 1rem;">
+            <p>Graduado com distinção pela Faculdade de Direito da USP e mestre em Direito Empresarial pela FGV Direito
+              SP, o Dr. Vítor Henrique Lacerda iniciou sua carreira em grandes bancas paulistanas antes de fundar seu
+              próprio escritório em 2010, com uma missão clara: oferecer assessoria jurídica de alto nível de forma
+              acessível e transparente.</p>
+            <p>Especialista em conflitos societários, planejamento patrimonial e defesa tributária, é reconhecido por
+              sua capacidade de traduzir o complexo universo jurídico em soluções práticas e estratégicas para seus
+              clientes — sejam eles empreendedores, famílias ou grandes empresas.</p>
+          </div>
+
+          <div class="reveal-slide-right reveal-delay-4" style="margin-top: 3rem;">
+            <h4
+              style="font-family: 'Playfair Display', serif; font-size: 1.3rem; margin-bottom: 1.5rem; color: var(--color-cream);">
+              Formação & Credenciais</h4>
+
+            <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 1rem;">
+              <li style="display: flex; align-items: flex-start; gap: 0.75rem;">
+                <iconify-icon icon="solar:check-circle-bold-duotone"
+                  style="color: var(--color-copper); font-size: 1.25rem; margin-top: 0.2rem; flex-shrink: 0;"></iconify-icon>
+                <span style="color: var(--color-text-muted); line-height: 1.6;"><strong>LL.M. em Direito
+                    Tributário</strong> — Instituto Brasileiro de Direito Tributário (IBDT)</span>
+              </li>
+              <li style="display: flex; align-items: flex-start; gap: 0.75rem;">
+                <iconify-icon icon="solar:check-circle-bold-duotone"
+                  style="color: var(--color-copper); font-size: 1.25rem; margin-top: 0.2rem; flex-shrink: 0;"></iconify-icon>
+                <span style="color: var(--color-text-muted); line-height: 1.6;"><strong>Mestre em Direito
+                    Empresarial</strong> — FGV Direito SP</span>
+              </li>
+              <li style="display: flex; align-items: flex-start; gap: 0.75rem;">
+                <iconify-icon icon="solar:check-circle-bold-duotone"
+                  style="color: var(--color-copper); font-size: 1.25rem; margin-top: 0.2rem; flex-shrink: 0;"></iconify-icon>
+                <span style="color: var(--color-text-muted); line-height: 1.6;"><strong>Bacharel em Direito</strong> —
+                  Faculdade de Direito da USP (Largo São Francisco)</span>
+              </li>
+              <li style="display: flex; align-items: flex-start; gap: 0.75rem;">
+                <iconify-icon icon="solar:check-circle-bold-duotone"
+                  style="color: var(--color-copper); font-size: 1.25rem; margin-top: 0.2rem; flex-shrink: 0;"></iconify-icon>
+                <span style="color: var(--color-text-muted); line-height: 1.6;"><strong>Membro</strong> da Comissão de
+                  Direito Empresarial da OAB/SP</span>
+              </li>
+              <li style="display: flex; align-items: flex-start; gap: 0.75rem;">
+                <iconify-icon icon="solar:check-circle-bold-duotone"
+                  style="color: var(--color-copper); font-size: 1.25rem; margin-top: 0.2rem; flex-shrink: 0;"></iconify-icon>
+                <span style="color: var(--color-text-muted); line-height: 1.6;"><strong>Árbitro credenciado</strong> —
+                  Câmara de Arbitragem e Mediação da FIESP</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Áreas de Atuação -->
+  <section class="services section" id="atuacao">
+    <div class="container">
+      <div class="services-header reveal visible">
+        <div class="">
+          <div class="section-label">Áreas de Atuação</div>
+          <h2 class="section-title">O que fazemos por <em>você.</em></h2>
+        </div>
+        <p class="">Atuamos em frentes estratégicas do direito, sempre com foco em resultados e na melhor solução para
+          cada situação.</p>
+      </div>
+
+      <div class="services-grid stagger-scale visible">
+
+        <!-- Card 1 -->
+        <div class="service-card reveal-child" style="display: flex; flex-direction: column;">
+          <div class="service-card-number">01</div>
+          <div class="service-card-icon" style="color: var(--color-copper);">
+            <iconify-icon icon="solar:buildings-2-bold-duotone" style="font-size: 2.5rem;"></iconify-icon>
+          </div>
+          <h3 style="margin-bottom: 1rem;">Direito Empresarial & Societário</h3>
+          <p style="margin-bottom: 2rem;">Constituição e dissolução de empresas, contratos societários, fusões,
+            aquisições e reestruturações. Protegemos os interesses dos sócios e garantimos a segurança jurídica nos
+            momentos mais críticos de um negócio.</p>
+          <ul
+            style="list-style: none; padding: 0; margin-top: auto; border-top: 1px solid rgba(193,127,89,0.2); padding-top: 1.5rem; display: flex; flex-direction: column; gap: 0.75rem;">
+            <li style="display: flex; align-items: flex-start; gap: 0.5rem;"><iconify-icon
+                icon="solar:alt-arrow-right-linear"
+                style="color: var(--color-copper); font-size: 1.2rem; margin-top: 0.1rem; flex-shrink: 0;"></iconify-icon><span
+                style="font-size: 0.95rem; color: var(--color-cream); line-height: 1.5;">Elaboração e revisão de
+                contratos comerciais</span></li>
+            <li style="display: flex; align-items: flex-start; gap: 0.5rem;"><iconify-icon
+                icon="solar:alt-arrow-right-linear"
+                style="color: var(--color-copper); font-size: 1.2rem; margin-top: 0.1rem; flex-shrink: 0;"></iconify-icon><span
+                style="font-size: 0.95rem; color: var(--color-cream); line-height: 1.5;">Conflitos entre sócios e
+                dissolução parcial de sociedades</span></li>
+            <li style="display: flex; align-items: flex-start; gap: 0.5rem;"><iconify-icon
+                icon="solar:alt-arrow-right-linear"
+                style="color: var(--color-copper); font-size: 1.2rem; margin-top: 0.1rem; flex-shrink: 0;"></iconify-icon><span
+                style="font-size: 0.95rem; color: var(--color-cream); line-height: 1.5;">Due diligence em processos de
+                M&A</span></li>
+          </ul>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="service-card reveal-child" style="display: flex; flex-direction: column;">
+          <div class="service-card-number">02</div>
+          <div class="service-card-icon" style="color: var(--color-copper);">
+            <iconify-icon icon="solar:shield-keyhole-bold-duotone" style="font-size: 2.5rem;"></iconify-icon>
+          </div>
+          <h3 style="margin-bottom: 1rem;">Planejamento Patrimonial & Sucessório</h3>
+          <p style="margin-bottom: 2rem;">Preservar o patrimônio construído ao longo de uma vida exige estratégia e
+            antecipação. Estruturamos soluções personalizadas para proteger seus bens, organizar a sucessão e minimizar
+            conflitos familiares.</p>
+          <ul
+            style="list-style: none; padding: 0; margin-top: auto; border-top: 1px solid rgba(193,127,89,0.2); padding-top: 1.5rem; display: flex; flex-direction: column; gap: 0.75rem;">
+            <li style="display: flex; align-items: flex-start; gap: 0.5rem;"><iconify-icon
+                icon="solar:alt-arrow-right-linear"
+                style="color: var(--color-copper); font-size: 1.2rem; margin-top: 0.1rem; flex-shrink: 0;"></iconify-icon><span
+                style="font-size: 0.95rem; color: var(--color-cream); line-height: 1.5;">Holdings patrimoniais e
+                familiares</span></li>
+            <li style="display: flex; align-items: flex-start; gap: 0.5rem;"><iconify-icon
+                icon="solar:alt-arrow-right-linear"
+                style="color: var(--color-copper); font-size: 1.2rem; margin-top: 0.1rem; flex-shrink: 0;"></iconify-icon><span
+                style="font-size: 0.95rem; color: var(--color-cream); line-height: 1.5;">Testamentos, inventários e
+                partilha de bens</span></li>
+            <li style="display: flex; align-items: flex-start; gap: 0.5rem;"><iconify-icon
+                icon="solar:alt-arrow-right-linear"
+                style="color: var(--color-copper); font-size: 1.2rem; margin-top: 0.1rem; flex-shrink: 0;"></iconify-icon><span
+                style="font-size: 0.95rem; color: var(--color-cream); line-height: 1.5;">Doação com reserva de
+                usufruto</span></li>
+          </ul>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="service-card reveal-child" style="display: flex; flex-direction: column;">
+          <div class="service-card-number">03</div>
+          <div class="service-card-icon" style="color: var(--color-copper);">
+            <iconify-icon icon="solar:calculator-minimalistic-bold-duotone" style="font-size: 2.5rem;"></iconify-icon>
+          </div>
+          <h3 style="margin-bottom: 1rem;">Direito Tributário</h3>
+          <p style="margin-bottom: 2rem;">Carga tributária excessiva ou autuações fiscais indevidas representam riscos
+            reais para qualquer empresa. Identificamos oportunidades de economia fiscal legal e defendemos nossos
+            clientes em contenciosos administrativos e judiciais.</p>
+          <ul
+            style="list-style: none; padding: 0; margin-top: auto; border-top: 1px solid rgba(193,127,89,0.2); padding-top: 1.5rem; display: flex; flex-direction: column; gap: 0.75rem;">
+            <li style="display: flex; align-items: flex-start; gap: 0.5rem;"><iconify-icon
+                icon="solar:alt-arrow-right-linear"
+                style="color: var(--color-copper); font-size: 1.2rem; margin-top: 0.1rem; flex-shrink: 0;"></iconify-icon><span
+                style="font-size: 0.95rem; color: var(--color-cream); line-height: 1.5;">Planejamento tributário
+                preventivo</span></li>
+            <li style="display: flex; align-items: flex-start; gap: 0.5rem;"><iconify-icon
+                icon="solar:alt-arrow-right-linear"
+                style="color: var(--color-copper); font-size: 1.2rem; margin-top: 0.1rem; flex-shrink: 0;"></iconify-icon><span
+                style="font-size: 0.95rem; color: var(--color-cream); line-height: 1.5;">Defesa em processos
+                administrativos e judiciais fiscais</span></li>
+            <li style="display: flex; align-items: flex-start; gap: 0.5rem;"><iconify-icon
+                icon="solar:alt-arrow-right-linear"
+                style="color: var(--color-copper); font-size: 1.2rem; margin-top: 0.1rem; flex-shrink: 0;"></iconify-icon><span
+                style="font-size: 0.95rem; color: var(--color-cream); line-height: 1.5;">Recuperação de créditos
+                tributários</span></li>
+          </ul>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="service-card reveal-child" style="display: flex; flex-direction: column;">
+          <div class="service-card-number">04</div>
+          <div class="service-card-icon" style="color: var(--color-copper);">
+            <iconify-icon icon="solar:hand-shake-bold-duotone" style="font-size: 2.5rem;"></iconify-icon>
+          </div>
+          <h3 style="margin-bottom: 1rem;">Direito Civil & Contratos</h3>
+          <p style="margin-bottom: 2rem;">Da elaboração à revisão, passando pela resolução de conflitos contratuais,
+            oferecemos segurança em todas as etapas das suas relações civis — contratos de prestação de serviços,
+            locação, compra e venda de imóveis e muito mais.</p>
+          <ul
+            style="list-style: none; padding: 0; margin-top: auto; border-top: 1px solid rgba(193,127,89,0.2); padding-top: 1.5rem; display: flex; flex-direction: column; gap: 0.75rem;">
+            <li style="display: flex; align-items: flex-start; gap: 0.5rem;"><iconify-icon
+                icon="solar:alt-arrow-right-linear"
+                style="color: var(--color-copper); font-size: 1.2rem; margin-top: 0.1rem; flex-shrink: 0;"></iconify-icon><span
+                style="font-size: 0.95rem; color: var(--color-cream); line-height: 1.5;">Contratos imobiliários e
+                locatícios</span></li>
+            <li style="display: flex; align-items: flex-start; gap: 0.5rem;"><iconify-icon
+                icon="solar:alt-arrow-right-linear"
+                style="color: var(--color-copper); font-size: 1.2rem; margin-top: 0.1rem; flex-shrink: 0;"></iconify-icon><span
+                style="font-size: 0.95rem; color: var(--color-cream); line-height: 1.5;">Responsabilidade civil e
+                indenizações</span></li>
+            <li style="display: flex; align-items: flex-start; gap: 0.5rem;"><iconify-icon
+                icon="solar:alt-arrow-right-linear"
+                style="color: var(--color-copper); font-size: 1.2rem; margin-top: 0.1rem; flex-shrink: 0;"></iconify-icon><span
+                style="font-size: 0.95rem; color: var(--color-cream); line-height: 1.5;">Mediação e arbitragem em
+                conflitos civis</span></li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Metodologia -->
+  <section class="philosophy section" id="metodo" style="background: rgba(193,127,89,0.02);">
+    <div class="container">
+      <div class="philosophy-grid">
+
+        <div class="philosophy-text">
+          <div class="section-label reveal-slide-right">Nosso Método</div>
+          <h2 class="section-title reveal-slide-right reveal-delay-1"
+            style="font-size: clamp(2rem, 4vw, 3rem); line-height: 1.2;">Como <em>trabalhamos.</em></h2>
+          <p class="reveal-slide-right reveal-delay-2"
+            style="font-size: 1.1rem; color: var(--color-text); margin-top: 1rem; margin-bottom: 2rem;">Nosso processo
+            foi desenhado para garantir transparência, eficiência e resultados em cada etapa.</p>
+
+          <div class="stagger-soft visible"
+            style="display: flex; flex-direction: column; gap: 2.5rem; margin-top: 2rem;">
+
+            <!-- Step 01 -->
+            <div class="reveal-child" style="display: flex; gap: 1.5rem; align-items: flex-start;">
+              <div
+                style="color: var(--color-copper); font-family: 'Playfair Display', serif; font-size: 2.5rem; font-weight: 600; line-height: 1; border-bottom: 2px solid var(--color-copper); padding-bottom: 0.5rem; min-width: 3.5rem;">
+                01</div>
+              <div>
+                <h4
+                  style="color: var(--color-cream); font-size: 1.25rem; margin-bottom: 0.5rem; font-family: 'Playfair Display', serif;">
+                  Escuta Ativa</h4>
+                <p style="color: var(--color-text-muted); line-height: 1.6;">Cada caso começa com uma consulta
+                  aprofundada. Ouvimos com atenção, entendemos os seus objetivos e mapeamos todos os riscos envolvidos.
+                </p>
+              </div>
+            </div>
+
+            <!-- Step 02 -->
+            <div class="reveal-child" style="display: flex; gap: 1.5rem; align-items: flex-start;">
+              <div
+                style="color: var(--color-copper); font-family: 'Playfair Display', serif; font-size: 2.5rem; font-weight: 600; line-height: 1; border-bottom: 2px solid var(--color-copper); padding-bottom: 0.5rem; min-width: 3.5rem;">
+                02</div>
+              <div>
+                <h4
+                  style="color: var(--color-cream); font-size: 1.25rem; margin-bottom: 0.5rem; font-family: 'Playfair Display', serif;">
+                  Análise Estratégica</h4>
+                <p style="color: var(--color-text-muted); line-height: 1.6;">Não existe solução padrão em advocacia.
+                  Desenvolvemos uma estratégia personalizada, com caminhos alternativos e a apresentação clara de
+                  cenários.</p>
+              </div>
+            </div>
+
+            <!-- Step 03 -->
+            <div class="reveal-child" style="display: flex; gap: 1.5rem; align-items: flex-start;">
+              <div
+                style="color: var(--color-copper); font-family: 'Playfair Display', serif; font-size: 2.5rem; font-weight: 600; line-height: 1; border-bottom: 2px solid var(--color-copper); padding-bottom: 0.5rem; min-width: 3.5rem;">
+                03</div>
+              <div>
+                <h4
+                  style="color: var(--color-cream); font-size: 1.25rem; margin-bottom: 0.5rem; font-family: 'Playfair Display', serif;">
+                  Execução com Precisão</h4>
+                <p style="color: var(--color-text-muted); line-height: 1.6;">Agimos com rapidez e rigor técnico,
+                  acompanhando cada fase do processo e mantendo você informado em tempo real.</p>
+              </div>
+            </div>
+
+            <!-- Step 04 -->
+            <div class="reveal-child" style="display: flex; gap: 1.5rem; align-items: flex-start;">
+              <div
+                style="color: var(--color-copper); font-family: 'Playfair Display', serif; font-size: 2.5rem; font-weight: 600; line-height: 1; border-bottom: 2px solid var(--color-copper); padding-bottom: 0.5rem; min-width: 3.5rem;">
+                04</div>
+              <div>
+                <h4
+                  style="color: var(--color-cream); font-size: 1.25rem; margin-bottom: 0.5rem; font-family: 'Playfair Display', serif;">
+                  Resultados Mensuráveis</h4>
+                <p style="color: var(--color-text-muted); line-height: 1.6;">Ao final, apresentamos um relatório claro
+                  do que foi alcançado. Nosso sucesso é medido pelo seu.</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="philosophy-image reveal-clip-left visible">
+          <img alt="Método de Trabalho - Advogado Henrique" class="bg-center object-cover" loading="lazy"
+            src="img/advogado-henrique-metodo.png"
+            style="border-radius: 12px; height: 100%; min-height: 500px; width: 100%;" />
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="testimonials section" id="depoimentos">
+    <div class="container">
+      <div class="testimonials-header text-center reveal visible">
+        <div class="section-label" style="justify-content: center;">Depoimentos</div>
+        <h2 class="section-title">O que dizem nossos <em>clientes.</em></h2>
+        <p class="testimonials-subtitle"
+          style="max-width: 600px; margin: 1rem auto 0 auto; color: var(--color-text-muted);">
+          A confiança dos nossos clientes é o maior reconhecimento que podemos receber.
+        </p>
+      </div>
+
+      <div class="testimonials-grid stagger-children visible" style="margin-top: 3rem;">
+
+        <!-- Testimonial 1 -->
+        <div class="testimonial-card">
+          <div class="testimonial-stars" style="color: var(--color-copper);">
+            <iconify-icon icon="solar:star-bold"></iconify-icon>
+            <iconify-icon icon="solar:star-bold"></iconify-icon>
+            <iconify-icon icon="solar:star-bold"></iconify-icon>
+            <iconify-icon icon="solar:star-bold"></iconify-icon>
+            <iconify-icon icon="solar:star-bold"></iconify-icon>
+          </div>
+          <p class="testimonial-text">"O Dr. Vítor foi fundamental na reestruturação societária da nossa empresa. Sua
+            precisão técnica e clareza de comunicação nos deram confiança em cada etapa do processo."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar"
+              style="background: rgba(193,127,89,0.1); color: var(--color-copper); border: 1px solid rgba(193,127,89,0.3); display: flex; align-items: center; justify-content: center; font-weight: 600; font-family: 'Playfair Display', serif; font-size: 1.1rem; border-radius: 50%; width: 48px; height: 48px; flex-shrink: 0;">
+              CM</div>
+            <div class="testimonial-author-info">
+              <h5>Carlos M.</h5>
+              <p>CEO · Grupo Meridian</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonial 2 -->
+        <div class="testimonial-card">
+          <div class="testimonial-stars" style="color: var(--color-copper);">
+            <iconify-icon icon="solar:star-bold"></iconify-icon>
+            <iconify-icon icon="solar:star-bold"></iconify-icon>
+            <iconify-icon icon="solar:star-bold"></iconify-icon>
+            <iconify-icon icon="solar:star-bold"></iconify-icon>
+            <iconify-icon icon="solar:star-bold"></iconify-icon>
+          </div>
+          <p class="testimonial-text">"Quando precisei proteger o patrimônio da minha família, encontrei no escritório
+            Lacerda a combinação perfeita de competência e sensibilidade humana. Recomendo sem reservas."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar"
+              style="background: rgba(193,127,89,0.1); color: var(--color-copper); border: 1px solid rgba(193,127,89,0.3); display: flex; align-items: center; justify-content: center; font-weight: 600; font-family: 'Playfair Display', serif; font-size: 1.1rem; border-radius: 50%; width: 48px; height: 48px; flex-shrink: 0;">
+              AF</div>
+            <div class="testimonial-author-info">
+              <h5>Ana Beatriz F.</h5>
+              <p>Empresária</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonial 3 -->
+        <div class="testimonial-card">
+          <div class="testimonial-stars" style="color: var(--color-copper);">
+            <iconify-icon icon="solar:star-bold"></iconify-icon>
+            <iconify-icon icon="solar:star-bold"></iconify-icon>
+            <iconify-icon icon="solar:star-bold"></iconify-icon>
+            <iconify-icon icon="solar:star-bold"></iconify-icon>
+            <iconify-icon icon="solar:star-bold"></iconify-icon>
+          </div>
+          <p class="testimonial-text">"A atuação do escritório no contencioso tributário resultou em uma economia
+            significativa para a nossa empresa. Profissionalismo e resultado, do início ao fim."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar"
+              style="background: rgba(193,127,89,0.1); color: var(--color-copper); border: 1px solid rgba(193,127,89,0.3); display: flex; align-items: center; justify-content: center; font-weight: 600; font-family: 'Playfair Display', serif; font-size: 1.1rem; border-radius: 50%; width: 48px; height: 48px; flex-shrink: 0;">
+              RT</div>
+            <div class="testimonial-author-info">
+              <h5>Ricardo T.</h5>
+              <p>Diretor Financeiro · Construtora Vitória</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Fale Conosco -->
+  <section class="section" id="contato" style="background: rgba(193,127,89,0.03);">
+    <div class="container">
+      <div class="services-header text-center reveal visible" style="margin-bottom: 3rem;">
+        <div class="section-label" style="justify-content: center;">Fale Conosco</div>
+        <h2 class="section-title">Agende sua <em>consulta.</em></h2>
+        <p style="max-width: 600px; margin: 1rem auto 0 auto; color: var(--color-text-muted);">
+          Atendemos presencialmente em São Paulo e online para todo o Brasil. A primeira consulta é o primeiro passo
+          para a solução que você precisa.
+        </p>
+      </div>
+
+      <div
+        style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 4rem; align-items: start;"
+        class="stagger-soft visible">
+
+        <!-- Contact Info -->
+        <div class="reveal-child">
+          <h3
+            style="font-family: 'Playfair Display', serif; font-size: 1.8rem; margin-bottom: 1rem; color: var(--color-cream);">
+            Canais de Atendimento</h3>
+          <p style="color: var(--color-text-muted); margin-bottom: 2rem; line-height: 1.6;">Preencha o formulário ao
+            lado ou entre em contato pelos canais abaixo. Retornamos em até 24 horas úteis.</p>
+
+          <ul style="list-style: none; padding: 0; display: flex; flex-direction: column; gap: 1.5rem;">
+            <li style="display: flex; gap: 1rem; align-items: flex-start;">
+              <iconify-icon icon="solar:map-point-bold-duotone"
+                style="color: var(--color-copper); font-size: 1.5rem; flex-shrink: 0;"></iconify-icon>
+              <div>
+                <strong style="color: var(--color-cream); display: block; margin-bottom: 0.2rem;">Endereço</strong>
+                <span style="color: var(--color-text-muted); font-size: 0.95rem; line-height: 1.5;">Av. Brigadeiro Faria
+                  Lima, 3.144 — 12º andar<br>Itaim Bibi · São Paulo · SP · CEP 01451-000</span>
+              </div>
+            </li>
+            <li style="display: flex; gap: 1rem; align-items: flex-start;">
+              <iconify-icon icon="solar:phone-calling-bold-duotone"
+                style="color: var(--color-copper); font-size: 1.5rem; flex-shrink: 0;"></iconify-icon>
+              <div>
+                <strong style="color: var(--color-cream); display: block; margin-bottom: 0.2rem;">Telefone &
+                  WhatsApp</strong>
+                <span style="color: var(--color-text-muted); font-size: 0.95rem; line-height: 1.5;">+55 (11)
+                  3456-7890</span>
+              </div>
+            </li>
+            <li style="display: flex; gap: 1rem; align-items: flex-start;">
+              <iconify-icon icon="solar:letter-bold-duotone"
+                style="color: var(--color-copper); font-size: 1.5rem; flex-shrink: 0;"></iconify-icon>
+              <div>
+                <strong style="color: var(--color-cream); display: block; margin-bottom: 0.2rem;">E-mail</strong>
+                <span
+                  style="color: var(--color-text-muted); font-size: 0.95rem; line-height: 1.5;">contato@laceradadvocacia.com.br</span>
+              </div>
+            </li>
+            <li style="display: flex; gap: 1rem; align-items: flex-start;">
+              <iconify-icon icon="solar:clock-circle-bold-duotone"
+                style="color: var(--color-copper); font-size: 1.5rem; flex-shrink: 0;"></iconify-icon>
+              <div>
+                <strong style="color: var(--color-cream); display: block; margin-bottom: 0.2rem;">Horário de
+                  Atendimento</strong>
+                <span style="color: var(--color-text-muted); font-size: 0.95rem; line-height: 1.5;">Segunda a sexta, das
+                  9h às 18h<br><em>Casos urgentes: atendimento mediante agendamento</em></span>
+              </div>
+            </li>
+          </ul>
+
+          <div style="margin-top: 2.5rem;">
+            <a href="#" class="btn-glow" style="width: 100%; justify-content: center;">
+              <span>Agendar Consulta Online</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Contact Form -->
+        <div class="reveal-child contact-form-box">
+          <h3
+            style="font-family: 'Playfair Display', serif; font-size: 1.5rem; margin-bottom: 1.5rem; color: var(--color-cream);">
+            Envie sua mensagem</h3>
+          <form onsubmit="event.preventDefault()" style="display: flex; flex-direction: column; gap: 1.25rem;">
+            <div>
+              <label
+                style="display: block; font-size: 0.85rem; color: var(--color-text-muted); margin-bottom: 0.4rem;">Nome
+                Completo</label>
+              <input type="text" placeholder="Seu nome" required class="contact-input">
+            </div>
+            <div>
+              <label
+                style="display: block; font-size: 0.85rem; color: var(--color-text-muted); margin-bottom: 0.4rem;">E-mail</label>
+              <input type="email" placeholder="seu.email@exemplo.com" required class="contact-input">
+            </div>
+            <div>
+              <label
+                style="display: block; font-size: 0.85rem; color: var(--color-text-muted); margin-bottom: 0.4rem;">Telefone
+                / WhatsApp</label>
+              <input type="tel" placeholder="(11) 90000-0000" class="contact-input">
+            </div>
+            <div>
+              <label
+                style="display: block; font-size: 0.85rem; color: var(--color-text-muted); margin-bottom: 0.4rem;">Como
+                podemos ajudar?</label>
+              <textarea placeholder="Descreva brevemente o seu caso..." rows="4" required class="contact-input"
+                style="resize: none;"></textarea>
+            </div>
+            <button type="submit"
+              style="width: 100%; justify-content: center; margin-top: 0.5rem; background: var(--color-copper); color: #ffffff; border: none; padding: 1rem; border-radius: 6px; font-weight: 600; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; cursor: pointer; transition: opacity 0.3s;"
+              onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='1'">
+              Enviar Mensagem
+            </button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer"
+    style="padding: 4rem 0 2rem 0; text-align: center; border-top: 1px solid rgba(193,127,89,0.1);">
+    <div class="container reveal-soft visible">
+      <h3
+        style="font-family: 'Playfair Display', serif; font-size: 1.25rem; color: var(--color-cream); margin-bottom: 0.5rem; font-weight: 500;">
+        Dr. Vítor Henrique Lacerda — Advocacia & Consultoria Jurídica</h3>
+      <p style="color: var(--color-text-muted); font-size: 0.95rem; margin-bottom: 1.5rem;">OAB/SP 312.847 · CNPJ
+        38.204.917/0001-55</p>
+
+      <p style="color: var(--color-text-muted); font-size: 0.85rem;">
+        © 2026 Lacerda Advocacia. Todos os direitos reservados. · <a href="#"
+          style="color: var(--color-copper); text-decoration: none; transition: opacity 0.3s;"
+          onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='1'">Política de Privacidade</a>
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    // Remove "visible" class so scroll animations can trigger naturally
+    document.querySelectorAll('.visible').forEach(el => {
+      // Don't remove from footer, as it might not cross the animation margin
+      if (!el.closest('.footer')) {
+        el.classList.remove('visible');
+      }
+    });
+
+    // Count-up animation for Diferenciais section
+    const countObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const countElements = entry.target.querySelectorAll('.count-up');
+          countElements.forEach(el => {
+            const target = parseInt(el.getAttribute('data-target'), 10);
+            const duration = 2000; // 2 seconds
+            const startTime = performance.now();
+            
+            const updateCount = (currentTime) => {
+              const elapsed = currentTime - startTime;
+              const progress = Math.min(elapsed / duration, 1);
+              
+              // Easing function (easeOutExpo)
+              const easeProgress = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
+              
+              const current = Math.floor(easeProgress * target);
+              
+              // Format number with dot for thousands
+              el.innerText = current >= 1000 ? current.toLocaleString('pt-BR') : current;
+              
+              if (progress < 1) {
+                requestAnimationFrame(updateCount);
+              } else {
+                el.innerText = target >= 1000 ? target.toLocaleString('pt-BR') : target;
+              }
+            };
+            
+            requestAnimationFrame(updateCount);
+          });
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.2 });
+
+    const resultadosSection = document.getElementById('resultados');
+    if (resultadosSection) {
+      countObserver.observe(resultadosSection);
+    }
+  </script>
+
+  <script src="assets/js/interactions.js"></script>
+
+</body>
+
+</html>
