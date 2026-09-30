@@ -100,17 +100,30 @@
 
       .philosophy-image {
         order: 2 !important;
-        min-height: unset !important;
         height: auto !important;
-        max-height: unset !important;
+        width: 90% !important;
+        margin: 0 auto !important;
+        aspect-ratio: auto !important; /* Desativa corte 16/10 */
+        display: block !important;
+        padding: 0;
       }
 
       .philosophy-image img {
-        height: auto !important;
+        width: 100% !important;
+        height: auto !important; 
+        min-height: 0 !important; /* Anula o min-height inline que cria a borda vazia */
+        aspect-ratio: auto !important;
         object-fit: contain !important;
-        min-height: unset !important;
-        max-height: unset !important;
         border-radius: 12px;
+      }
+
+      /* Reduz o espaçamento gigante entre as seções no celular */
+      #sobre, #metodo {
+        padding-bottom: 1rem !important;
+      }
+      
+      #atuacao, #depoimentos {
+        padding-top: 1.5rem !important;
       }
     }
 
